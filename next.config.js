@@ -49,6 +49,20 @@ const nextConfig = {
     ];
   },
 
+  /**
+   * Simulateur « Capital durable » : page HTML autonome servie depuis
+   * `public/mass-extract-simulator/index.html`. Next ne sert pas les
+   * `index.html` des dossiers de `public`, d'où la réécriture.
+   */
+  async rewrites() {
+    return [
+      {
+        source: '/mass-extract-simulator',
+        destination: '/mass-extract-simulator/index.html',
+      },
+    ];
+  },
+
   webpack: (config) => {
     config.module.rules.push({
       test: /\.(graphql|gql)$/,
